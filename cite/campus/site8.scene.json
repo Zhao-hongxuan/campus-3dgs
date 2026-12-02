@@ -36,6 +36,6 @@
   "enableKeyboard": false,
   "maxRenderCountOfPc": 3000000,
   "background": "#0a0a0c",
-  "minPolarAngle": 1.5707963267948966,
-  "maxPolarAngle": 1.5707963267948966
+  "minPolarAngle": 0.05,
+  "maxPolarAngle": 3.0907963267948966
 }
