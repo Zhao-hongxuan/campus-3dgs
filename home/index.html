@@ -63,10 +63,6 @@
     <div id="tourGrid" class="grid"></div>
     <p id="tourEmpty" class="empty" hidden></p>
 
-    <h2 id="sceneGroup"></h2>
-    <div id="sceneGrid" class="grid"></div>
-    <p id="sceneEmpty" class="empty" hidden></p>
-
     <p class="foot" id="foot"></p>
 </div>
 
@@ -76,9 +72,7 @@
     const L = () => C.lang;
     const q = document.getElementById("q");
     const tourGrid = document.getElementById("tourGrid");
-    const sceneGrid = document.getElementById("sceneGrid");
     const tourEmpty = document.getElementById("tourEmpty");
-    const sceneEmpty = document.getElementById("sceneEmpty");
 
     function chips(item) {
         const el = document.createElement("div");
@@ -117,11 +111,9 @@
         document.getElementById("title").textContent = U.title[L()];
         document.getElementById("subtitle").textContent = U.subtitle[L()];
         document.getElementById("tourGroup").textContent = U.tourGroup[L()];
-        document.getElementById("sceneGroup").textContent = U.sceneGroup[L()];
         document.getElementById("foot").textContent = U.foot[L()];
         q.placeholder = U.search[L()];
         tourEmpty.textContent = U.tourEmpty[L()];
-        sceneEmpty.textContent = U.sceneEmpty[L()];
         document.documentElement.lang = L() === "zh" ? "zh-CN" : L();
 
         tourGrid.innerHTML = "";
@@ -136,12 +128,6 @@
         });
         tourEmpty.hidden = sites.length > 0;
 
-        sceneGrid.innerHTML = "";
-        const scenes = C.SCENES.filter((s) => C.match(s, kw));
-        scenes.forEach((s) => {
-            sceneGrid.appendChild(card(s.href, s.name[L()], s.desc[L()], { rooms: s.rooms }));
-        });
-        sceneEmpty.hidden = scenes.length > 0;
     }
 
     function renderLangSwitch() {
@@ -160,7 +146,7 @@
     q.addEventListener("input", render);
     q.addEventListener("keydown", (e) => {
         if (e.key !== "Enter") return;
-        const first = tourGrid.querySelector(".card") || sceneGrid.querySelector(".card");
+        const first = tourGrid.querySelector(".card");
         if (first) location.href = first.href;
     });
     document.addEventListener("campus:langchange", render);
