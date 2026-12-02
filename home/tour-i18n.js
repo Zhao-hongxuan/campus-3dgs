@@ -43,6 +43,18 @@
             ru: 'Ничего не найдено. Попробуйте 318, ИМОП 3 этаж или название точки.',
             en: 'Nothing matched. Try 318, IMOP floor 3 or a stop name.'
         })[L()],
+        shortName: (n) => ({ zh: "站点 " + n, ru: "Точка " + n, en: "Stop " + n })[L()],
+        arrivedAt: (n) => ({
+            zh: "已抵达 站点 " + n,
+            ru: "Вы на месте: точка " + n,
+            en: "Arrived at stop " + n
+        })[L()],
+        routeLeft: (n, k) => ({
+            zh: "前往 站点 " + n + " · 还剩 " + k + " 站",
+            ru: "К точке " + n + ": осталось " + k,
+            en: "To stop " + n + ": " + k + " to go"
+        })[L()],
+        exitNav: () => ({ zh: "退出导航", ru: "Выйти", en: "Exit" })[L()],
         // ---- 状态 ----
         loading: (n) => ({
             zh: "正在加载 " + T.name(n) + "…",
@@ -105,6 +117,8 @@
         if (sh) sh.textContent = STR.searchHint[L()];
         const cs = document.querySelector("#cruiseSkip");
         if (cs) cs.textContent = STR.cruiseSkip[L()];
+        const nx = document.querySelector("#navExit");
+        if (nx) nx.textContent = T.exitNav();
         const hint = document.querySelector("#hint");
         if (hint) hint.innerHTML = STR.hint[L()];
         const lt = document.querySelector("#loadingText");
