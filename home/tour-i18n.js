@@ -56,6 +56,16 @@
         })[L()],
         exitNav: () => ({ zh: "退出导航", ru: "Выйти", en: "Exit" })[L()],
         jumpTo: (n) => ({ zh: "跳转到 站点 " + n, ru: "К точке " + n, en: "Jump to " + n })[L()],
+        fromLabel: () => ({ zh: "当前位置（可留空）", ru: "Вы здесь (можно пусто)", en: "From (optional)" })[L()],
+        toLabel: () => ({ zh: "目的地", ru: "Пункт назначения", en: "Destination" })[L()],
+        fromPh: () => ({ zh: "教室号，留空则从当前站点出发", ru: "Номер аудитории; пусто — от текущей точки", en: "Room number; empty = current stop" })[L()],
+        toPh: () => ({ zh: "输入房间号，例如 313", ru: "Номер аудитории, напр. 313", en: "Room number, e.g. 313" })[L()],
+        startNav: () => ({ zh: "开始导航", ru: "Начать маршрут", en: "Start route" })[L()],
+        navHint: () => ({
+            zh: "两地都填时：先到「当前位置」所在站点，再按路线提示走；只填目的地时：从当前站点出发。",
+            ru: "Оба поля: сначала переход к точке «Вы здесь», затем маршрут. Только пункт назначения: от текущей точки.",
+            en: "Both filled: go to the \"from\" stop first, then follow the route. Destination only: start from the current stop."
+        })[L()],
         // ---- 状态 ----
         loading: (n) => ({
             zh: "正在加载 " + T.name(n) + "…",
@@ -120,6 +130,11 @@
         if (cs) cs.textContent = STR.cruiseSkip[L()];
         const nx = document.querySelector("#navExit");
         if (nx) nx.textContent = T.exitNav();
+        const _fl = document.querySelector("#navFromLabel"); if (_fl) _fl.textContent = T.fromLabel();
+        const _tl = document.querySelector("#navToLabel"); if (_tl) _tl.textContent = T.toLabel();
+        const _sb = document.querySelector("#startNavBtn"); if (_sb) _sb.textContent = T.startNav();
+        const _fi = document.querySelector("#fromInput"); if (_fi) _fi.placeholder = T.fromPh();
+        const _sh = document.querySelector("#searchHint"); if (_sh) _sh.textContent = T.navHint();
         const nj = document.querySelector("#navJump");
         if (nj) nj.textContent = T.jumpTo(1);
         const hint = document.querySelector("#hint");
