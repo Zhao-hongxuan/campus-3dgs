@@ -198,6 +198,52 @@
       <link rel="modulepreload" crossorigin href="../assets/chunk-DqyIQLm2.js">
       <link rel="modulepreload" crossorigin href="../assets/chunk-WKSafpAa.js">
       <link rel="stylesheet" crossorigin href="../assets/asset-g9xjmsRe.css">
+
+        <style>
+            /* ---------- 覆盖：去掉底部站点条里的圆点，站点名挪到左下角 ---------- */
+            #dots { display: none !important; }
+            #siteBar {
+                left: 20px; bottom: 20px; transform: none;
+                padding: 8px 13px; border-radius: 11px;
+                max-width: 46vw;
+            }
+            #siteLabel {
+                margin: 0; padding: 0; border-left: 0; min-width: 0;
+                font-size: 11.5px; line-height: 1.5;
+            }
+            #siteLabel b { font-size: 12.5px; }
+            /* 提示文案挪到右下角，避免和左下角的站点名重叠 */
+            #hint { left: auto; right: 20px; bottom: 18px; text-align: right; }
+            /* ---------- 顶部右侧：返回主页 + 语言 ---------- */
+            #homeBtn {
+                position: absolute; top: 18px; right: 132px; z-index: 40;
+                display: flex; align-items: center; gap: 8px;
+                padding: 9px 16px; border-radius: 10px;
+                background: var(--bg); border: 1px solid var(--border);
+                backdrop-filter: blur(10px); color: var(--fg); text-decoration: none;
+                font-size: 13px; cursor: pointer; transition: .16s;
+            }
+            #homeBtn:hover { border-color: var(--accent); background: rgba(91,153,247,.16); }
+            #homeBtn svg { width: 15px; height: 15px; }
+            #langSwitch {
+                position: absolute; top: 66px; right: 20px; z-index: 40;
+                display: flex; gap: 2px; padding: 3px; border-radius: 9px;
+                background: var(--bg); border: 1px solid var(--border);
+                backdrop-filter: blur(10px);
+            }
+            #langSwitch button {
+                padding: 5px 9px; border: 0; border-radius: 6px; background: transparent;
+                color: var(--dim); font-size: 12px; cursor: pointer; transition: .15s;
+            }
+            #langSwitch button:hover { color: var(--fg); background: rgba(255,255,255,.07); }
+            #langSwitch button.on { background: var(--accent); color: #fff; }
+            @media (max-width: 640px) {
+                #hint { right: 12px; bottom: 74px; font-size: 10px; }
+                #homeBtn { right: 20px; top: 62px; }
+                #langSwitch { top: 106px; right: 20px; }
+                #siteBar { max-width: 62vw; bottom: 14px; }
+            }
+        </style>
     </head>
 
     <body>
@@ -255,5 +301,7 @@
             <button id="cruiseSkip" type="button">跳过动画，直接前往</button>
         </div>
 
+    <script src="../../home/i18n-data.js"></script>
+    <script src="../../home/tour-i18n.js"></script>
     </body>
 </html>

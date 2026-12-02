@@ -15,8 +15,12 @@
         padding: 40px 22px 64px;
     }
     .wrap { max-width: 1080px; margin: 0 auto; }
+    .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
     h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .5px; }
-    .sub { margin: 0 0 26px; color: #93a1b5; font-size: 13.5px; }
+    .sub { margin: 0 0 24px; color: #93a1b5; font-size: 13.5px; }
+    #langSwitch { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #121722; border: 1px solid #232c3c; flex: none; }
+    #langSwitch button { padding: 5px 10px; border: 0; border-radius: 6px; background: transparent; color: #8b98ab; font-size: 12.5px; cursor: pointer; }
+    #langSwitch button.on { background: #3b6fc4; color: #fff; }
     .search {
         width: 100%; padding: 12px 16px; border-radius: 11px;
         border: 1px solid #2a3446; background: #131824; color: #e6ecf5;
@@ -24,10 +28,7 @@
     }
     .search:focus { border-color: #4a7fd4; box-shadow: 0 0 0 3px rgba(74,127,212,.18); }
     .search::placeholder { color: #6d7a8d; }
-    h2 {
-        margin: 34px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 1.2px;
-        color: #7f8ea3; text-transform: uppercase;
-    }
+    h2 { margin: 32px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 1.2px; color: #7f8ea3; text-transform: uppercase; }
     .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
     .card {
         position: relative; display: block; padding: 15px 16px 14px; border-radius: 13px;
@@ -38,118 +39,135 @@
     .card .t { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
     .card .s { font-size: 12.5px; color: #8b98ab; }
     .rooms { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
-    .rooms span {
-        font-size: 11px; padding: 2px 7px; border-radius: 999px;
-        background: #1d2735; border: 1px solid #2b3749; color: #9fb4d0;
-    }
+    .rooms span { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #1d2735; border: 1px solid #2b3749; color: #9fb4d0; }
+    .rooms span.building { color: #7f93ad; border-style: dashed; }
     .empty { color: #6d7a8d; font-size: 13px; padding: 14px 2px; }
-    .foot { margin-top: 38px; color: #5f6b7d; font-size: 12px; }
+    .foot { margin-top: 36px; color: #5f6b7d; font-size: 12px; }
     [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<script src="./i18n-data.js"></script>
 <div class="wrap">
-    <h1>教学楼虚拟导览</h1>
-    <p class="sub">基于 3D Gaussian Splatting 的三维数字模型 · 选择场景后进入浏览</p>
+    <div class="top">
+        <div>
+            <h1 id="title">教学楼虚拟导览</h1>
+            <p class="sub" id="subtitle"></p>
+        </div>
+        <div id="langSwitch"></div>
+    </div>
 
-    <input id="q" class="search" type="search" autocomplete="off"
-           placeholder="搜索教室号或站点（例：311、318、大厅、走廊）" aria-label="搜索场景">
+    <input id="q" class="search" type="search" autocomplete="off" aria-label="search">
 
-    <h2>定点巡游</h2>
+    <h2 id="tourGroup"></h2>
     <div id="tourGrid" class="grid"></div>
-    <p id="tourEmpty" class="empty" hidden>没有匹配的巡游站点。</p>
+    <p id="tourEmpty" class="empty" hidden></p>
 
-    <h2>自由漫游</h2>
+    <h2 id="sceneGroup"></h2>
     <div id="sceneGrid" class="grid"></div>
-    <p id="sceneEmpty" class="empty" hidden>没有匹配的漫游场景。</p>
+    <p id="sceneEmpty" class="empty" hidden></p>
 
-    <p class="foot">
-        巡游模式：仅在该点原地环视，用左右箭头或底部圆点切换站点（支持 ↑↓ 上下看、PageUp/PageDown 切站）。<br>
-        自由漫游：第一人称，按住 W/A/S/D 或使用左下角摇杆移动。
-    </p>
+    <p class="foot" id="foot"></p>
 </div>
 
 <script>
-// 站点与教室的对应关系：rooms 里可以随意加编号，主页搜索会一起匹配。
-const SITES = [
-    { n: 1, name: "站点 1", desc: "走廊起点", rooms: [] },
-    { n: 2, name: "站点 2", desc: "走廊左侧", rooms: [] },
-    { n: 3, name: "站点 3", desc: "走廊中段", rooms: [] },
-    { n: 4, name: "站点 4", desc: "走廊右侧", rooms: [] },
-    { n: 5, name: "站点 5", desc: "走廊纵深", rooms: [] },
-    { n: 6, name: "站点 6", desc: "走廊尽头", rooms: ["318"] },
-    { n: 7, name: "站点 7", desc: "回廊", rooms: ["313", "316"] },
-    { n: 8, name: "站点 8", desc: "大厅", rooms: ["311", "312", "大厅"] }
-];
+(function () {
+    const C = window.CAMPUS;
+    const L = () => C.lang;
+    const q = document.getElementById("q");
+    const tourGrid = document.getElementById("tourGrid");
+    const sceneGrid = document.getElementById("sceneGrid");
+    const tourEmpty = document.getElementById("tourEmpty");
+    const sceneEmpty = document.getElementById("sceneEmpty");
 
-const SCENES = [
-    {
-        name: "教学楼大厅",
-        desc: "第一人称漫游 · LOD 流式",
-        href: "../campus/index.html?model=/campus/hall.scene.json",
-        rooms: ["大厅"]
-    },
-    {
-        name: "地面场景 · 第三版",
-        desc: "第一人称漫游 · LOD 流式",
-        href: "../campus/index.html?model=/campus/floor_3.scene.json",
-        rooms: []
+    function chips(item) {
+        const el = document.createElement("div");
+        el.className = "rooms";
+        const tag = document.createElement("span");
+        tag.className = "building";
+        tag.textContent = C.COMMON[L()];
+        el.appendChild(tag);
+        (item.rooms[L()] || []).forEach((r) => {
+            const s = document.createElement("span");
+            s.textContent = r;
+            el.appendChild(s);
+        });
+        return el;
     }
-];
 
-const q = document.getElementById("q");
-const tourGrid = document.getElementById("tourGrid");
-const sceneGrid = document.getElementById("sceneGrid");
-const tourEmpty = document.getElementById("tourEmpty");
-const sceneEmpty = document.getElementById("sceneEmpty");
-
-const hit = (item, kw) => {
-    if (!kw) return true;
-    const bag = [item.name, item.desc, ...(item.rooms || [])].join(" ").toLowerCase();
-    return kw.toLowerCase().split(/\s+/).filter(Boolean).every((w) => bag.includes(w));
-};
-
-function render() {
-    const kw = q.value.trim();
-
-    tourGrid.innerHTML = "";
-    const sites = SITES.filter((s) => hit(s, kw));
-    sites.forEach((s) => {
+    function card(href, name, desc, item) {
         const a = document.createElement("a");
         a.className = "card";
-        a.href = `../cite/campus/tour.html?site=${s.n}`;
-        a.innerHTML = `
-            <div class="t">${s.name}</div>
-            <div class="s">${s.desc}</div>
-            ${s.rooms.length ? `<div class="rooms">${s.rooms.map((r) => `<span>${r}</span>`).join("")}</div>` : ""}`;
-        tourGrid.appendChild(a);
+        a.href = href;
+        const t = document.createElement("div");
+        t.className = "t";
+        t.textContent = name;
+        const s = document.createElement("div");
+        s.className = "s";
+        s.textContent = desc;
+        a.appendChild(t);
+        a.appendChild(s);
+        if (item) a.appendChild(chips(item));
+        return a;
+    }
+
+    function render() {
+        const kw = q.value.trim();
+        const U = C.UI;
+        document.getElementById("title").textContent = U.title[L()];
+        document.getElementById("subtitle").textContent = U.subtitle[L()];
+        document.getElementById("tourGroup").textContent = U.tourGroup[L()];
+        document.getElementById("sceneGroup").textContent = U.sceneGroup[L()];
+        document.getElementById("foot").textContent = U.foot[L()];
+        q.placeholder = U.search[L()];
+        tourEmpty.textContent = U.tourEmpty[L()];
+        sceneEmpty.textContent = U.sceneEmpty[L()];
+        document.documentElement.lang = L() === "zh" ? "zh-CN" : L();
+
+        tourGrid.innerHTML = "";
+        const sites = C.SITES.filter((s) => C.match(s, kw));
+        sites.forEach((s) => {
+            tourGrid.appendChild(card(
+                "../cite/campus/tour.html?site=" + s.n + "&lang=" + L(),
+                s.name[L()],
+                (s.rooms[L()] || []).join(" / ") || C.COMMON[L()],
+                s
+            ));
+        });
+        tourEmpty.hidden = sites.length > 0;
+
+        sceneGrid.innerHTML = "";
+        const scenes = C.SCENES.filter((s) => C.match(s, kw));
+        scenes.forEach((s) => {
+            sceneGrid.appendChild(card(s.href, s.name[L()], s.desc[L()], { rooms: s.rooms }));
+        });
+        sceneEmpty.hidden = scenes.length > 0;
+    }
+
+    function renderLangSwitch() {
+        const box = document.getElementById("langSwitch");
+        box.innerHTML = "";
+        C.LANGS.forEach((lg) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = { zh: "中文", ru: "Русский", en: "English" }[lg];
+            b.classList.toggle("on", lg === L());
+            b.addEventListener("click", () => { C.setLang(lg); renderLangSwitch(); render(); });
+            box.appendChild(b);
+        });
+    }
+
+    q.addEventListener("input", render);
+    q.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const first = tourGrid.querySelector(".card") || sceneGrid.querySelector(".card");
+        if (first) location.href = first.href;
     });
-    tourEmpty.hidden = sites.length > 0;
+    document.addEventListener("campus:langchange", render);
 
-    sceneGrid.innerHTML = "";
-    const scenes = SCENES.filter((s) => hit(s, kw));
-    scenes.forEach((s) => {
-        const a = document.createElement("a");
-        a.className = "card";
-        a.href = s.href;
-        a.innerHTML = `
-            <div class="t">${s.name}</div>
-            <div class="s">${s.desc}</div>
-            ${s.rooms.length ? `<div class="rooms">${s.rooms.map((r) => `<span>${r}</span>`).join("")}</div>` : ""}`;
-        sceneGrid.appendChild(a);
-    });
-    sceneEmpty.hidden = scenes.length > 0;
-}
-
-q.addEventListener("input", render);
-q.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter") return;
-    const first = tourGrid.querySelector(".card") || sceneGrid.querySelector(".card");
-    if (first) location.href = first.href;
-});
-
-render();
-q.focus({ preventScroll: true });
+    renderLangSwitch();
+    render();
+})();
 </script>
 </body>
 </html>
