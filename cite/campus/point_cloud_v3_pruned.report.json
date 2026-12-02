@@ -1,0 +1,25 @@
+{
+  "input": "Real3DViewer\\public\\campus\\point_cloud_v3.ply",
+  "output": "Real3DViewer\\public\\campus\\point_cloud_v3_pruned.ply",
+  "total": 431345,
+  "kept": 304789,
+  "dropped": 126556,
+  "bytes_before": 70741586,
+  "bytes_after": 49986402,
+  "thresholds": {
+    "min_opacity": 0.05,
+    "max_scale": 0.5,
+    "max_above_floor": 3.0,
+    "floor_y": 0.9
+  },
+  "dropped_by": {
+    "opacity": 110582,
+    "scale": 1951,
+    "height": 19664
+  },
+  "kept_stats": {
+    "opacity_p50": 0.5114746689796448,
+    "scale_p50": 0.01986801251769066,
+    "y_p50": 0.8298264145851135
+  }
+}

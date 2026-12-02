@@ -1,0 +1,44 @@
+{
+  "name": "站点 5 (215张, PSNR待定)",
+  "url": "./site5.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.4292,
+      -0.8367,
+      4.1147
+    ],
+    "lookAt": [
+      -0.5044,
+      -0.7716,
+      4.104
+    ],
+    "lookUp": [
+      0.007,
+      -0.327,
+      -0.945
+    ],
+    "fov": 60.0
+  },
+  "player": {
+    "position": [
+      -0.4292,
+      -0.8367,
+      4.1147
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

@@ -1,0 +1,43 @@
+{
+  "name": "site1 hall参数-原始",
+  "url": "./site1_hp_full.ply",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.267,
+      0.275,
+      -0.117
+    ],
+    "lookAt": [
+      0.704,
+      -0.617,
+      -2.812
+    ],
+    "lookUp": [
+      -0.394,
+      0.821,
+      -0.414
+    ]
+  },
+  "player": {
+    "position": [
+      -0.267,
+      0.275,
+      -0.117
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

@@ -1,0 +1,43 @@
+{
+  "name": "site_0 定点旋转 (130张)",
+  "url": "./site0.ply",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.644,
+      1.5,
+      -3.279
+    ],
+    "lookAt": [
+      0.508,
+      2.789,
+      -4.803
+    ],
+    "lookUp": [
+      -0.024,
+      -0.765,
+      -0.644
+    ]
+  },
+  "player": {
+    "position": [
+      0.644,
+      1.5,
+      -3.279
+    ],
+    "speed": 0.05,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

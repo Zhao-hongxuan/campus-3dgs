@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>走廊全景 · 定点巡游</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0a0a0c;
+              font-family:system-ui,"Segoe UI",sans-serif; }
+  #view { position:absolute; inset:0; cursor:grab; }
+  #view.dragging { cursor:grabbing; }
+  #hud {
+    position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+    display:flex; gap:10px; padding:12px 16px; border-radius:14px;
+    background:rgba(18,18,22,.82); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.10); z-index:10;
+  }
+  .site {
+    width:46px; height:46px; border-radius:11px; border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.06); color:#e8e8ea; font-size:15px; font-weight:600;
+    cursor:pointer; transition:.16s; display:flex; align-items:center; justify-content:center;
+  }
+  .site:hover { background:rgba(255,255,255,.16); transform:translateY(-2px); }
+  .site.active { background:#3b82f6; border-color:#60a5fa; box-shadow:0 0 18px rgba(59,130,246,.55); }
+  .site.missing { opacity:.28; cursor:not-allowed; }
+  #title {
+    position:absolute; left:24px; top:20px; color:#e8e8ea; z-index:10;
+    font-size:14px; line-height:1.7; text-shadow:0 1px 6px rgba(0,0,0,.8);
+  }
+  #title b { font-size:17px; }
+  #title span { color:#9aa0aa; font-size:12px; }
+  #loading {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#bbb; font-size:15px; background:#0a0a0c; z-index:20; transition:opacity .5s;
+  }
+  #hint {
+    position:absolute; right:24px; top:20px; color:#777; font-size:12px;
+    text-align:right; line-height:1.8; z-index:10;
+  }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="title"><b>走廊全景</b><br><span id="sub">点击底部数字切换点位 · 拖动环视</span></div>
+<div id="hint">拖动 = 环视<br>滚轮 = 缩放<br>方向键 = 微调</div>
+<div id="hud"></div>
+<div id="loading">加载中…</div>
+
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const SITES = [
+  { id: '1', label: '1', file: 'new_site_1.jpg' },
+  { id: '2', label: '2', file: 'new_site_2.jpg' },
+  { id: '3', label: '3', file: 'new_site_3.jpg' },
+  { id: '4', label: '4', file: 'new_site_4.jpg' },
+  { id: '5', label: '5', file: 'new_site_5.jpg' },
+  { id: '6', label: '6', file: 'new_site_6.jpg' },
+  { id: '7', label: '7', file: 'new_site_7.jpg' },
+  { id: '8', label: '8', file: 'new_site_8.jpg' },
+];
+const PANO_DIR = './pano/';
+
+const container = document.getElementById('view');
+const loadingEl = document.getElementById('loading');
+const subEl = document.getElementById('sub');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 1200);
+camera.position.set(0, 0, 0);
+
+const geo = new THREE.SphereGeometry(500, 96, 64);
+geo.scale(-1, 1, 1);                       // 内表面
+const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const sphere = new THREE.Mesh(geo, mat);
+scene.add(sphere);
+
+// 朝向控制
+let lon = 0, lat = 0;                      // 弧度
+const lonLatToTarget = () => new THREE.Vector3(
+  Math.cos(lat) * Math.sin(lon),
+  Math.sin(lat),
+  -Math.cos(lat) * Math.cos(lon)
+);
+function applyLook() {
+  camera.lookAt(lonLatToTarget());
+}
+applyLook();
+
+// 拖动
+let dragging = false, lastX = 0, lastY = 0;
+container.addEventListener('pointerdown', e => {
+  dragging = true; lastX = e.clientX; lastY = e.clientY;
+  container.classList.add('dragging');
+  container.setPointerCapture(e.pointerId);
+});
+container.addEventListener('pointerup', e => {
+  dragging = false; container.classList.remove('dragging');
+});
+container.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  lon -= dx * 0.0032;
+  lat += dy * 0.0032;
+  lat = Math.max(-Math.PI/2 + 0.03, Math.min(Math.PI/2 - 0.03, lat));
+  applyLook();
+});
+// 滚轮缩放（改 FOV）
+container.addEventListener('wheel', e => {
+  e.preventDefault();
+  camera.fov = Math.max(25, Math.min(100, camera.fov + Math.sign(e.deltaY) * 3));
+  camera.updateProjectionMatrix();
+}, { passive: false });
+// 方向键微调
+window.addEventListener('keydown', e => {
+  const s = 0.05;
+  if (e.key === 'ArrowLeft')  lon += s;
+  if (e.key === 'ArrowRight') lon -= s;
+  if (e.key === 'ArrowUp')    lat = Math.min(Math.PI/2 - 0.03, lat + s);
+  if (e.key === 'ArrowDown')  lat = Math.max(-Math.PI/2 + 0.03, lat - s);
+  if (e.key.startsWith('Arrow')) { applyLook(); e.preventDefault(); }
+});
+
+// 加载全景
+const loader = new THREE.TextureLoader();
+const cache = new Map();
+let currentSite = null;
+
+function setSite(site, btn) {
+  if (currentSite === site && sphere.material.map) return;
+  currentSite = site;
+  document.querySelectorAll('.site').forEach(b => b.classList.toggle('active', b === btn));
+
+  const url = `${PANO_DIR}pano_site${site}.jpg`;
+  if (cache.has(url)) {
+    sphere.material.map = cache.get(url);
+    sphere.material.needsUpdate = true;
+    loadingEl.style.opacity = '0';
+    setTimeout(() => loadingEl.style.display = 'none', 500);
+    return;
+  }
+  loadingEl.style.display = 'flex';
+  loadingEl.style.opacity = '1';
+  loadingEl.textContent = '加载点位 ' + btn.textContent + ' …';
+  loader.load(url, tex => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearFilter;
+    cache.set(url, tex);
+    sphere.material.map = tex;
+    sphere.material.needsUpdate = true;
+    loadingEl.style.opacity = '0';
+    setTimeout(() => loadingEl.style.display = 'none', 500);
+    subEl.textContent = `点位 ${btn.textContent} · 拖动环视`;
+  }, undefined, () => {
+    loadingEl.textContent = '点位 ' + btn.textContent + ' 的全景还没生成';
+  });
+}
+
+// 构建按钮
+const hud = document.getElementById('hud');
+const buttons = [];
+SITES.forEach(s => {
+  const b = document.createElement('button');
+  b.className = 'site';
+  b.textContent = s.label;
+  b.dataset.file = s.file;
+  b.onclick = () => setSite(s.id, b);
+  hud.appendChild(b);
+  buttons.push({ b, id: s.id });
+});
+
+// 探测哪些全景存在
+(async () => {
+  for (const { b, id } of buttons) {
+    try {
+      const r = await fetch(`${PANO_DIR}pano_site${id}.jpg`, { method: 'HEAD' });
+      if (!r.ok) b.classList.add('missing');
+    } catch (e) { b.classList.add('missing'); }
+  }
+  const first = buttons.find(x => !x.b.classList.contains('missing'));
+  if (first) setSite(first.id, first.b);
+  else loadingEl.textContent = '没有找到任何全景图';
+})();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+(function loop() {
+  requestAnimationFrame(loop);
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

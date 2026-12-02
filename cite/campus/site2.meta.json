@@ -1,0 +1,44 @@
+{
+  "name": "站点 2 (267张, PSNR待定)",
+  "url": "./site2.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.806,
+      -0.759,
+      3.177
+    ],
+    "lookAt": [
+      -0.77,
+      -0.67,
+      3.15
+    ],
+    "lookUp": [
+      0.629,
+      -0.546,
+      -0.553
+    ],
+    "fov": 60.0
+  },
+  "player": {
+    "position": [
+      -0.806,
+      -0.759,
+      3.177
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

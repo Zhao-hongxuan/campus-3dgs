@@ -1,0 +1,44 @@
+{
+  "name": "对照组 viewMode=1 第一人称",
+  "url": "./pre_hp_full.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.873,
+      -0.178,
+      -0.108
+    ],
+    "lookAt": [
+      1.038,
+      -0.122,
+      0.479
+    ],
+    "lookUp": [
+      0.069,
+      0.947,
+      -0.315
+    ],
+    "fov": 60
+  },
+  "player": {
+    "position": [
+      -0.873,
+      -0.178,
+      -0.108
+    ],
+    "speed": 1.0,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

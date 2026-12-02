@@ -1,0 +1,41 @@
+{
+  "_readme": [
+    "自动生成：由 site7.meta.json 的机位 + gsbox 生成的 LOD 分块组成。",
+    "原 folder 里的 site7.ply 未改动，这里只是网页加载用的替代入口。"
+  ],
+  "name": "站点 7 (SH2 精简版)",
+  "url": "./site7_lite_lod/lod-meta.json",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.5656,
+      -0.4806,
+      2.0578
+    ],
+    "lookAt": [
+      0.49,
+      -0.52,
+      2.11
+    ],
+    "lookUp": [
+      -0.0499,
+      -0.8008,
+      -0.5968
+    ],
+    "fov": 60.0
+  },
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": [],
+  "enableRotate": false,
+  "enableZoom": false,
+  "enablePan": false,
+  "enableKeyboard": false,
+  "maxRenderCountOfPc": 3000000,
+  "background": "#0a0a0c",
+  "minPolarAngle": 1.5707963267948966,
+  "maxPolarAngle": 1.5707963267948966
+}

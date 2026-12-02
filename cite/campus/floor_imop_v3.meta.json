@@ -1,0 +1,43 @@
+{
+  "name": "floor_imop_v3 1400张 2.95MP 50000it (COLMAP原始轴)",
+  "url": "./floor_imop_v3.ply",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.2798,
+      -0.485,
+      0.1898
+    ],
+    "lookAt": [
+      0.3844,
+      -3.4738,
+      -0.0463
+    ],
+    "lookUp": [
+      -0.7502,
+      -0.0781,
+      0.6566
+    ]
+  },
+  "player": {
+    "position": [
+      0.2798,
+      -0.485,
+      0.1898
+    ],
+    "speed": 0.5,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

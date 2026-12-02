@@ -1,0 +1,44 @@
+{
+  "name": "站点 8 (263张, PSNR待定)",
+  "url": "./site8.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -1.0514,
+      1.1634,
+      0.6575
+    ],
+    "lookAt": [
+      -1.1512,
+      1.1594,
+      0.653
+    ],
+    "lookUp": [
+      0.08,
+      -0.497,
+      -0.864
+    ],
+    "fov": 60.0
+  },
+  "player": {
+    "position": [
+      -1.0514,
+      1.1634,
+      0.6575
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

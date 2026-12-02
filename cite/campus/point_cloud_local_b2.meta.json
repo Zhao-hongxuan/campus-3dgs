@@ -1,0 +1,43 @@
+{
+  "name": "local test",
+  "url": "./point_cloud_local_b2.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.14,
+      -0.57,
+      2.53
+    ],
+    "lookAt": [
+      -1.32,
+      -1.19,
+      -0.16
+    ],
+    "lookUp": [
+      0,
+      -1,
+      0
+    ]
+  },
+  "player": {
+    "position": [
+      -0.14,
+      0.9,
+      2.53
+    ],
+    "speed": 1.6,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

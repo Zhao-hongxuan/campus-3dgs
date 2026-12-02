@@ -1,0 +1,44 @@
+{
+  "name": "站点 3 (306张, PSNR待定)",
+  "url": "./site3.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -1.037,
+      -2.049,
+      0.237
+    ],
+    "lookAt": [
+      -2.244,
+      -0.46,
+      0.36
+    ],
+    "lookUp": [
+      -0.5,
+      -0.317,
+      -0.806
+    ],
+    "fov": 60
+  },
+  "player": {
+    "position": [
+      -1.037,
+      -2.049,
+      0.237
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

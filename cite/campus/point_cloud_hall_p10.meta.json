@@ -1,0 +1,43 @@
+{
+  "name": "local test",
+  "url": "./point_cloud_hall_p10.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.35,
+      -0.74,
+      0.27
+    ],
+    "lookAt": [
+      3.34,
+      -0.56,
+      0.33
+    ],
+    "lookUp": [
+      0,
+      -1,
+      0
+    ]
+  },
+  "player": {
+    "position": [
+      0.35,
+      0.9,
+      0.27
+    ],
+    "speed": 1.6,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

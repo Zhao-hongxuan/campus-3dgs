@@ -1,0 +1,44 @@
+{
+  "name": "站点 4 (267张, PSNR待定)",
+  "url": "./site4.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.649,
+      -0.362,
+      -2.047
+    ],
+    "lookAt": [
+      -0.6,
+      0.564,
+      -3.306
+    ],
+    "lookUp": [
+      -0.781,
+      -0.395,
+      0.484
+    ],
+    "fov": 60
+  },
+  "player": {
+    "position": [
+      0.649,
+      -0.362,
+      -2.047
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

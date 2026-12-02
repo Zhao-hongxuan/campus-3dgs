@@ -1,0 +1,43 @@
+{
+  "name": "floor_3 929张 @30000 (sh2, -r2)",
+  "url": "./floor3.ply",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.022,
+      -0.088,
+      0.168
+    ],
+    "lookAt": [
+      0.281,
+      1.886,
+      0.052
+    ],
+    "lookUp": [
+      0.062,
+      -0.068,
+      -0.996
+    ]
+  },
+  "player": {
+    "position": [
+      -0.022,
+      -0.088,
+      0.168
+    ],
+    "speed": 1.0,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

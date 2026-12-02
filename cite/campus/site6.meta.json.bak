@@ -1,0 +1,44 @@
+{
+  "name": "站点 6 (193张, PSNR待定)",
+  "url": "./site6.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.409,
+      0.23,
+      -1.879
+    ],
+    "lookAt": [
+      -0.456,
+      0.808,
+      -3.793
+    ],
+    "lookUp": [
+      -0.256,
+      -0.927,
+      -0.273
+    ],
+    "fov": 60
+  },
+  "player": {
+    "position": [
+      -0.409,
+      0.23,
+      -1.879
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定点巡游 · 站点选择</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0d0d10; color:#e8e8ea; font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:40px 20px;
+  }
+  h1 { font-size:22px; font-weight:600; margin-bottom:6px; }
+  .sub { color:#8a8f99; font-size:13px; margin-bottom:30px; text-align:center; line-height:1.7; }
+  .grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px; width:100%; max-width:1180px;
+  }
+  .card {
+    background:#16161b; border:1px solid #26262e; border-radius:14px;
+    padding:18px; cursor:pointer; transition:.18s; position:relative; overflow:hidden;
+  }
+  .card:hover { border-color:#3b82f6; transform:translateY(-3px); box-shadow:0 8px 24px rgba(59,130,246,.18); }
+  .card.base { border-color:#2f5d3a; }
+  .card.base:hover { border-color:#22c55e; box-shadow:0 8px 24px rgba(34,197,94,.18); }
+  .num { font-size:26px; font-weight:700; color:#3b82f6; line-height:1; }
+  .card.base .num { color:#22c55e; font-size:20px; }
+  .name { font-size:14px; margin-top:8px; font-weight:600; }
+  .desc { font-size:12px; color:#8a8f99; margin-top:8px; line-height:1.6; }
+  .stat { font-size:12px; color:#a0a5b0; margin-top:10px; display:flex; gap:12px; flex-wrap:wrap; }
+  .stat b { color:#e8e8ea; font-weight:600; }
+  .badge {
+    position:absolute; right:14px; top:14px; font-size:10px; padding:3px 8px;
+    border-radius:6px; background:#26262e; color:#a0a5b0;
+  }
+  .badge.ok { background:#14351f; color:#4ade80; }
+  .badge.warn { background:#3a2a12; color:#fbbf24; }
+  .note {
+    margin-top:34px; max-width:1180px; width:100%; font-size:12px; color:#6b7280;
+    border-top:1px solid #22222a; padding-top:18px; line-height:1.8;
+  }
+  a { color:inherit; text-decoration:none; }
+</style>
+</head>
+<body>
+<h1>定点巡游 · 站点选择</h1>
+<div class="sub">
+  点击进入对应站点（第一人称模式，原地拖动环视）<br>
+  对照组是唯一有真实视差的数据（走廊行进式），其余为定点旋转
+</div>
+<div class="grid" id="grid"></div>
+<div class="note">
+  <b>技术备注</b><br>
+  · 全部使用 1600×1200 输入 + SIFT 特征 12000/张 + sequential 匹配 overlap 8<br>
+  · 对照组：455/457 注册，363,829 点，浮点率 63.1%（几何成型）<br>
+  · 站点 2–8：定点旋转数据（每站转一圈），浮点率 96–99.9%（几何散，只能从拍摄点看）
+</div>
+
+<script>
+const SITES = [
+  { id:'pre_final', num:'对照组', base:true, name:'走廊行进式 455张',
+    desc:'唯一有真实视差的数据，几何成型', reg:455, pts:'363,829', mb:348, psnr:19.48, tag:'成型', tagCls:'ok' },
+  { id:'site2', num:'02', name:'站点 2 · 267张', desc:'定点旋转', reg:267, pts:'246,235', mb:148, psnr:19.75, tag:'几何散', tagCls:'warn' },
+  { id:'site3', num:'03', name:'站点 3 · 306张', desc:'定点旋转（分数最低）', reg:306, pts:'225,897', mb:58, psnr:14.74, tag:'几何散', tagCls:'warn' },
+  { id:'site4', num:'04', name:'站点 4 · 267张', desc:'定点旋转', reg:267, pts:'243,136', mb:294, psnr:19.90, tag:'几何散', tagCls:'warn' },
+  { id:'site5', num:'05', name:'站点 5 · 215张', desc:'定点旋转（不透明度最高）', reg:215, pts:'198,357', mb:240, psnr:20.14, tag:'几何散', tagCls:'warn' },
+  { id:'site6', num:'06', name:'站点 6 · 193张', desc:'定点旋转', reg:193, pts:'184,024', mb:250, psnr:19.50, tag:'几何散', tagCls:'warn' },
+  { id:'site7', num:'07', name:'站点 7 · 235张', desc:'定点旋转', reg:235, pts:'248,728', mb:311, psnr:20.00, tag:'几何散', tagCls:'warn' },
+  { id:'site8', num:'08', name:'站点 8 · 263张', desc:'定点旋转（分数最高）', reg:263, pts:'237,815', mb:238, psnr:21.18, tag:'几何散', tagCls:'warn' },
+];
+
+const grid = document.getElementById('grid');
+SITES.forEach(s => {
+  const a = document.createElement('a');
+  a.href = `./index.html?model=./${s.id}.ply&collider=none&meta=./${s.id}.meta.json`;
+  a.innerHTML = `
+    <div class="card ${s.base ? 'base' : ''}">
+      <div class="badge ${s.tagCls}">${s.tag}</div>
+      <div class="num">${s.num}</div>
+      <div class="name">${s.name}</div>
+      <div class="desc">${s.desc}</div>
+      <div class="stat">
+        <span>注册 <b>${s.reg}</b></span>
+        <span>点 <b>${s.pts}</b></span>
+        <span><b>${s.mb}</b> MB</span>
+        <span>PSNR <b>${s.psnr}</b></span>
+      </div>
+    </div>`;
+  grid.appendChild(a);
+});
+</script>
+</body>
+</html>

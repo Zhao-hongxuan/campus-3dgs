@@ -1,0 +1,25 @@
+{
+  "input": "Real3DViewer\\public\\campus\\point_cloud_hall.ply",
+  "output": "Real3DViewer\\public\\campus\\point_cloud_hall_p10.ply",
+  "total": 2328031,
+  "kept": 1761460,
+  "dropped": 566571,
+  "bytes_before": 577353220,
+  "bytes_after": 436843612,
+  "thresholds": {
+    "min_opacity": 0.1,
+    "max_scale": 0.5,
+    "max_above_floor": 4.5,
+    "floor_y": 0.95
+  },
+  "dropped_by": {
+    "opacity": 566074,
+    "scale": 84,
+    "height": 575
+  },
+  "kept_stats": {
+    "opacity_p50": 0.41462260484695435,
+    "scale_p50": 0.005128286778926849,
+    "y_p50": 0.8900167346000671
+  }
+}

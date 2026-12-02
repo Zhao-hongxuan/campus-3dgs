@@ -1,0 +1,44 @@
+{
+  "name": "对照组 全新 (1600x1200, 特征12000, 363829点)",
+  "url": "./pre_final.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.632,
+      0.358,
+      -0.038
+    ],
+    "lookAt": [
+      2.336,
+      0.757,
+      1.748
+    ],
+    "lookUp": [
+      0.073,
+      -0.986,
+      0.151
+    ],
+    "fov": 60
+  },
+  "player": {
+    "position": [
+      0.632,
+      0.358,
+      -0.038
+    ],
+    "speed": 1.0,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

@@ -1,0 +1,41 @@
+{
+  "_readme": [
+    "自动生成：由 site2.meta.json 的机位 + gsbox 生成的 LOD 分块组成。",
+    "原 folder 里的 site2.ply 未改动，这里只是网页加载用的替代入口。"
+  ],
+  "name": "站点 2 (267张, PSNR待定)",
+  "url": "./site2_lod/lod-meta.json",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.806,
+      -0.759,
+      3.177
+    ],
+    "lookAt": [
+      -0.77,
+      -0.67,
+      3.15
+    ],
+    "lookUp": [
+      0.629,
+      -0.546,
+      -0.553
+    ],
+    "fov": 60.0
+  },
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": [],
+  "enableRotate": false,
+  "enableZoom": false,
+  "enablePan": false,
+  "enableKeyboard": false,
+  "maxRenderCountOfPc": 3000000,
+  "background": "#0a0a0c",
+  "minPolarAngle": 1.5707963267948966,
+  "maxPolarAngle": 1.5707963267948966
+}

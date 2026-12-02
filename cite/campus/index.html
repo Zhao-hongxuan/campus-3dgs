@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+    <head>
+        <title>教学楼虚拟导览 | Виртуальная экскурсия | Virtual Tour</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="description" content="3D Gaussian Splatting virtual tour of the academic building" />
+
+        <style>
+            :root {
+                --ui-fg: #eef1f6;
+                --ui-dim: #9aa3b2;
+                --ui-bg: rgba(16, 18, 24, 0.72);
+                --ui-border: rgba(255, 255, 255, 0.14);
+                --ui-accent: #5b99f7;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                height: 100%;
+                background: #0a0a0c;
+                color: var(--ui-fg);
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Noto Sans', Roboto, 'Helvetica Neue', Arial,
+                    sans-serif;
+                overflow: hidden;
+            }
+            #gsviewer {
+                position: fixed;
+                inset: 0;
+            }
+            canvas {
+                display: block;
+            }
+            /* ---------- 顶部品牌区 ---------- */
+            #brand {
+                position: absolute;
+                top: 18px;
+                left: 20px;
+                z-index: 30;
+                pointer-events: none;
+                text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+                max-width: min(60vw, 520px);
+            }
+            #brand h1 {
+                margin: 0;
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: 0.2px;
+            }
+            #brand p {
+                margin: 4px 0 0;
+                font-size: 12px;
+                color: var(--ui-dim);
+                line-height: 1.4;
+            }
+            /* ---------- 语言切换 ---------- */
+            #langSwitch {
+                position: absolute;
+                top: 18px;
+                right: 20px;
+                z-index: 30;
+                display: flex;
+                gap: 2px;
+                padding: 3px;
+                border-radius: 9px;
+                background: var(--ui-bg);
+                border: 1px solid var(--ui-border);
+                backdrop-filter: blur(8px);
+            }
+            .lang-btn {
+                -webkit-appearance: none;
+                   -moz-appearance: none;
+                        appearance: none;
+                border: 0;
+                background: transparent;
+                color: var(--ui-dim);
+                font: inherit;
+                font-size: 12px;
+                padding: 5px 11px;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s;
+            }
+            .lang-btn:hover {
+                color: var(--ui-fg);
+            }
+            .lang-btn.active {
+                background: var(--ui-accent);
+                color: #fff;
+            }
+            /* ---------- 左下角工具 ---------- */
+            #toolbar {
+                position: absolute;
+                left: 20px;
+                bottom: 20px;
+                z-index: 30;
+                display: flex;
+                gap: 8px;
+            }
+            #toolbar button {
+                -webkit-appearance: none;
+                   -moz-appearance: none;
+                        appearance: none;
+                background: var(--ui-bg);
+                border: 1px solid var(--ui-border);
+                color: var(--ui-fg);
+                font: inherit;
+                font-size: 12px;
+                padding: 8px 13px;
+                border-radius: 9px;
+                cursor: pointer;
+                backdrop-filter: blur(8px);
+            }
+            #toolbar button:hover {
+                border-color: var(--ui-accent);
+            }
+            /* ---------- 加载进度 ---------- */
+            #progressBarWrap {
+                display: none;
+                position: absolute;
+                top: 78px;
+                left: 20px;
+                z-index: 25;
+                width: 180px;
+                height: 4px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.18);
+                overflow: hidden;
+            }
+            #progressBar {
+                width: 0%;
+                height: 100%;
+                border-radius: 10px;
+                background: linear-gradient(90deg, #5b99f7 0%, #4960d6 100%);
+                transition: width 0.2s ease-out;
+            }
+            #loadingOverlay {
+                position: absolute;
+                inset: 0;
+                z-index: 40;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: radial-gradient(circle at 50% 45%, #16181f 0%, #0a0a0c 70%);
+                transition: opacity 0.6s ease-out;
+            }
+            #loadingOverlay.done {
+                opacity: 0;
+                pointer-events: none;
+            }
+            #loadingOverlay.hidden {
+                display: none;
+            }
+            #loadingOverlay h2 {
+                margin: 0;
+                font-size: 16px;
+                font-weight: 600;
+            }
+            #loadingOverlay .hint {
+                font-size: 12px;
+                color: var(--ui-dim);
+            }
+            #loadingBarTrack {
+                width: min(70vw, 320px);
+                height: 4px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.16);
+                overflow: hidden;
+            }
+            #loadingBarFill {
+                width: 0%;
+                height: 100%;
+                border-radius: 10px;
+                background: linear-gradient(90deg, #5b99f7 0%, #4960d6 100%);
+                transition: width 0.2s ease-out;
+            }
+            #loadingPercent {
+                font-size: 12px;
+                color: var(--ui-dim);
+                font-variant-numeric: tabular-nums;
+            }
+            /* ---------- 说明面板 ---------- */
+            #helpPanel {
+                position: absolute;
+                right: 20px;
+                bottom: 20px;
+                z-index: 35;
+                width: min(86vw, 330px);
+                padding: 16px 18px;
+                border-radius: 12px;
+                background: var(--ui-bg);
+                border: 1px solid var(--ui-border);
+                backdrop-filter: blur(10px);
+            }
+            #helpPanel h3 {
+                margin: 0 0 10px;
+                font-size: 14px;
+            }
+            #helpPanel ul {
+                margin: 0;
+                padding-left: 18px;
+                font-size: 12px;
+                line-height: 1.75;
+                color: var(--ui-dim);
+            }
+            #helpPanel button {
+                margin-top: 12px;
+                -webkit-appearance: none;
+                   -moz-appearance: none;
+                        appearance: none;
+                background: transparent;
+                border: 1px solid var(--ui-border);
+                color: var(--ui-fg);
+                font: inherit;
+                font-size: 12px;
+                padding: 6px 14px;
+                border-radius: 7px;
+                cursor: pointer;
+            }
+            /* ---------- 错误提示（NF-07：报错不白屏） ---------- */
+            #errorBox {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 50;
+                width: min(88vw, 380px);
+                padding: 20px 22px;
+                border-radius: 12px;
+                background: rgba(28, 18, 20, 0.94);
+                border: 1px solid rgba(255, 120, 120, 0.35);
+                text-align: center;
+            }
+            #errorBox h3 {
+                margin: 0 0 8px;
+                font-size: 15px;
+                color: #ff9c9c;
+            }
+            #errorBox p {
+                margin: 0 0 14px;
+                font-size: 12.5px;
+                line-height: 1.65;
+                color: var(--ui-dim);
+                word-break: break-word;
+            }
+            #errorBox button {
+                -webkit-appearance: none;
+                   -moz-appearance: none;
+                        appearance: none;
+                background: var(--ui-accent);
+                border: 0;
+                color: #fff;
+                font: inherit;
+                font-size: 12px;
+                padding: 8px 20px;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            [hidden] {
+                display: none !important;
+            }
+            @media (max-width: 600px) {
+                #brand h1 {
+                    font-size: 15px;
+                }
+                #brand p {
+                    display: none;
+                }
+            }
+        </style>
+      <script type="module" crossorigin src="../assets/entry-0nhvBaXv.js"></script>
+      <link rel="modulepreload" crossorigin href="../assets/chunk-DqyIQLm2.js">
+      <link rel="modulepreload" crossorigin href="../assets/chunk-WKSafpAa.js">
+      <link rel="stylesheet" crossorigin href="../assets/asset-g9xjmsRe.css">
+    </head>
+
+    <body>
+        <div id="gsviewer">
+            <!-- 库内置进度条：必须位于 #gsviewer 内且使用这两个 id -->
+            <div id="progressBarWrap">
+                <div id="progressBar"></div>
+            </div>
+
+            <div id="brand">
+                <h1 data-i18n="app.title">教学楼虚拟导览</h1>
+                <p data-i18n="app.subtitle">基于 3D Gaussian Splatting 的三维数字模型</p>
+            </div>
+
+            <nav id="langSwitch" data-i18n-title="lang.switch" aria-label="Language"></nav>
+
+            <div id="toolbar">
+                <button type="button" id="toggleMode" data-i18n="view.fpv">漫游模式</button>
+                <button type="button" id="btnFly" data-i18n="view.fly" hidden>一键巡游</button>
+                <button type="button" id="helpBtn" data-i18n="view.help">操作说明</button>
+            </div>
+
+            <aside id="helpPanel" hidden>
+                <h3 data-i18n="help.title">操作说明</h3>
+                <ul>
+                    <li data-i18n="help.mouse"></li>
+                    <li data-i18n="help.walk"></li>
+                    <li data-i18n="help.touch"></li>
+                    <li data-i18n="help.mark"></li>
+                </ul>
+                <button type="button" id="helpClose" data-i18n="help.close">关闭</button>
+            </aside>
+
+            <div id="loadingOverlay">
+                <h2 data-i18n="loading.title">正在加载三维模型</h2>
+                <div id="loadingBarTrack"><div id="loadingBarFill"></div></div>
+                <div id="loadingPercent" data-i18n="loading.percent"></div>
+                <div class="hint" data-i18n="loading.hint"></div>
+            </div>
+
+            <div id="errorBox" hidden>
+                <h3 data-i18n="error.title">模型加载失败</h3>
+                <p id="errorMessage"></p>
+                <button type="button" id="retryBtn" data-i18n="error.retry">重试</button>
+            </div>
+        </div>
+
+    </body>
+</html>

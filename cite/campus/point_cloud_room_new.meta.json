@@ -1,0 +1,43 @@
+{
+  "name": "local test",
+  "url": "./point_cloud_room_new.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -0.36,
+      -0.38,
+      0.98
+    ],
+    "lookAt": [
+      1.71,
+      0.01,
+      -1.17
+    ],
+    "lookUp": [
+      0,
+      -1,
+      0
+    ]
+  },
+  "player": {
+    "position": [
+      -0.36,
+      0.9,
+      0.98
+    ],
+    "speed": 1.6,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

@@ -1,0 +1,44 @@
+{
+  "name": "站点 3（重训 308张/205690点, PSNR15.16）",
+  "url": "./site3.ply",
+  "viewMode": 1,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      -1.28129,
+      -2.11185,
+      0.55309
+    ],
+    "lookAt": [
+      -2.98094,
+      -1.05929,
+      0.49534
+    ],
+    "lookUp": [
+      -0.29239,
+      -0.51631,
+      -0.80494
+    ],
+    "fov": 48.4
+  },
+  "player": {
+    "position": [
+      -1.28129,
+      -2.11185,
+      0.55309
+    ],
+    "speed": 0.3,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}

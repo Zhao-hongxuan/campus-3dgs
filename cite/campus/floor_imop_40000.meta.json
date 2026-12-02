@@ -1,0 +1,43 @@
+{
+  "name": "floor_imop 545张 11.8MP 40000迭代",
+  "url": "./floor_imop_40000.ply",
+  "viewMode": 0,
+  "autoRotate": false,
+  "disableTransitionEffectOnLoad": true,
+  "cameraInfo": {
+    "position": [
+      0.0079,
+      3.74,
+      0.207
+    ],
+    "lookAt": [
+      -0.5544,
+      3.6571,
+      2.1245
+    ],
+    "lookUp": [
+      -0.0003,
+      -0.9991,
+      -0.0432
+    ]
+  },
+  "player": {
+    "position": [
+      0.0079,
+      3.74,
+      0.207
+    ],
+    "speed": 1.0,
+    "height": 1.7,
+    "colliderTranslation": [
+      0,
+      -0.4,
+      0
+    ]
+  },
+  "meterScale": 1,
+  "qualityLevel": 7,
+  "sortType": 1,
+  "marks": [],
+  "pois": []
+}
