@@ -55,6 +55,7 @@
             en: "To stop " + n + ": " + k + " to go"
         })[L()],
         exitNav: () => ({ zh: "退出导航", ru: "Выйти", en: "Exit" })[L()],
+        jumpTo: (n) => ({ zh: "跳转到 站点 " + n, ru: "К точке " + n, en: "Jump to " + n })[L()],
         // ---- 状态 ----
         loading: (n) => ({
             zh: "正在加载 " + T.name(n) + "…",
@@ -119,6 +120,8 @@
         if (cs) cs.textContent = STR.cruiseSkip[L()];
         const nx = document.querySelector("#navExit");
         if (nx) nx.textContent = T.exitNav();
+        const nj = document.querySelector("#navJump");
+        if (nj) nj.textContent = T.jumpTo(1);
         const hint = document.querySelector("#hint");
         if (hint) hint.innerHTML = STR.hint[L()];
         const lt = document.querySelector("#loadingText");

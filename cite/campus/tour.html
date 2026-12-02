@@ -238,6 +238,16 @@
                 background: transparent; border: 1px solid #3a4557; color: #b9c6d8;
             }
             #navExit:hover { border-color: #c0554d; color: #ffd9d5; }
+            #navJump {
+                font-size: 11.5px;
+                padding: 4px 10px;
+                border-radius: 999px;
+                border: 1px solid rgba(90, 169, 255, 0.55);
+                background: rgba(90, 169, 255, 0.16);
+                color: #cfe3ff;
+                cursor: pointer;
+            }
+            #navJump:hover { border-color: #5aa9ff; background: rgba(90, 169, 255, 0.28); color: #fff; }
             @media (max-width: 640px) {
                 #navStrip { top: 8px; max-width: 92vw; left: 8px; right: 8px; transform: none; }
             }
@@ -325,6 +335,7 @@
             <div id="navSteps"></div>
             <div id="navFoot">
                 <span id="navStatus"></span>
+                <button id="navJump" type="button">跳转到目的地</button>
                 <button id="navExit" type="button">退出导航</button>
             </div>
         </div>
