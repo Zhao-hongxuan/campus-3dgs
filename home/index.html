@@ -43,6 +43,21 @@
     .rooms span.building { color: #7f93ad; border-style: dashed; }
     .empty { color: #6d7a8d; font-size: 13px; padding: 14px 2px; }
     .foot { margin-top: 36px; color: #5f6b7d; font-size: 12px; }
+    .navbox {
+        margin-top: 14px; padding: 16px 18px 14px; border-radius: 13px;
+        border: 1px solid #232c3c; background: linear-gradient(180deg, #131926 0%, #0f141d 100%);
+    }
+    .navbox h3 { margin: 0 0 10px; font-size: 12.5px; letter-spacing: 1.1px; color: #8ea6c6; text-transform: uppercase; font-weight: 600; }
+    .navrow { margin-bottom: 10px; }
+    .navrow label { display: block; font-size: 11.5px; color: #8496ad; margin: 0 0 5px 2px; }
+    .navrow input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #2a3446; background: #0e131c; color: #e6ecf5; font-size: 14px; outline: none; }
+    .navrow input:focus { border-color: #4a7fd4; box-shadow: 0 0 0 3px rgba(74,127,212,.18); }
+    #navGo {
+        width: 100%; margin-top: 4px; padding: 11px 14px; border-radius: 10px; cursor: pointer;
+        border: 1px solid rgba(90,169,255,.55); background: rgba(90,169,255,.18); color: #cfe3ff; font-size: 14px;
+    }
+    #navGo:hover { background: rgba(90,169,255,.3); border-color: #5aa9ff; color: #fff; }
+    #navHint { margin: 9px 2px 0; font-size: 11.5px; color: #6d7a8d; }
     [hidden] { display: none !important; }
 </style>
 </head>
@@ -58,6 +73,20 @@
     </div>
 
     <input id="q" class="search" type="search" autocomplete="off" aria-label="search">
+
+    <section class="navbox" id="navBox">
+        <h3 id="navTitle"></h3>
+        <div class="navrow">
+            <label for="navFrom" id="navFromLabel"></label>
+            <input id="navFrom" type="text" autocomplete="off">
+        </div>
+        <div class="navrow">
+            <label for="navTo" id="navToLabel"></label>
+            <input id="navTo" type="text" autocomplete="off">
+        </div>
+        <button id="navGo" type="button"></button>
+        <p id="navHint"></p>
+    </section>
 
     <h2 id="tourGroup"></h2>
     <div id="tourGrid" class="grid"></div>
@@ -128,6 +157,37 @@
         });
         tourEmpty.hidden = sites.length > 0;
 
+        document.getElementById("navTitle").textContent = U.navTitle[L()];
+        document.getElementById("navFromLabel").textContent = U.fromLabel[L()];
+        document.getElementById("navToLabel").textContent = U.toLabel[L()];
+        document.getElementById("navFrom").placeholder = U.fromPh[L()];
+        document.getElementById("navTo").placeholder = U.toPh[L()];
+        document.getElementById("navGo").textContent = U.startNav[L()];
+        document.getElementById("navHint").textContent = U.navHint[L()];
+    }
+
+    // 把「教室号 / 关键词」解析成站点编号；解析不出返回 null
+    function resolveRoom(text) {
+        const q2 = (text || "").trim();
+        if (!q2) return null;
+        const hit = C.SITES.filter((s) => C.match(s, q2));
+        return hit.length ? hit[0].n : null;
+    }
+
+    function startNav() {
+        const fromEl = document.getElementById("navFrom");
+        const toEl = document.getElementById("navTo");
+        const to = resolveRoom(toEl.value);
+        const toBad = document.getElementById("navHint");
+        if (!to) {
+            toEl.focus();
+            toBad.textContent = C.UI.navHint[L()];
+            toBad.style.color = "#e0a33a";
+            return;
+        }
+        const url = "../cite/campus/tour.html?to=" + encodeURIComponent(toEl.value.trim()) +
+                    "&lang=" + L() + "&from=" + encodeURIComponent(fromEl.value.trim());
+        location.href = url;
     }
 
     function renderLangSwitch() {
@@ -148,6 +208,10 @@
         if (e.key !== "Enter") return;
         const first = tourGrid.querySelector(".card");
         if (first) location.href = first.href;
+    });
+    document.getElementById("navGo").addEventListener("click", startNav);
+    document.getElementById("navTo").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startNav();
     });
     document.addEventListener("campus:langchange", render);
 
